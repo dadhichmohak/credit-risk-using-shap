@@ -2,29 +2,29 @@
    Credit Ledger — design tokens
    ============================================================ */
 :root {
-  --bg: #0e141b;
-  --surface: #141d26;
-  --surface-2: #1a2530;
-  --line: #2a3743;
-  --line-soft: #212c37;
+  --bg: #eff5f4;
+  --surface: #ffffff;
+  --surface-2: #f5f9f8;
+  --line: #b8cdca;
+  --line-soft: #dde8e5;
 
-  --ink: #e8ecee;
-  --ink-dim: #8b98a5;
-  --ink-faint: #5c6773;
+  --ink: #123237;
+  --ink-dim: #37565a;
+  --ink-faint: #4b686a;
 
-  --brass: #c7a468;
-  --brass-dim: #8a744f;
+  --brass: #006c68;
+  --brass-dim: #387774;
 
-  --risk-red: #c1584d;
-  --risk-red-dim: #6e332c;
-  --risk-green: #5f9270;
-  --risk-green-dim: #33513c;
+  --risk-red: #a82b43;
+  --risk-red-dim: #a94b5b;
+  --risk-green: #176a45;
+  --risk-green-dim: #377c5d;
 
   --serif: "Source Serif 4", Georgia, serif;
   --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
 
-  --radius: 3px;
+  --radius: 8px;
 }
 
 * { box-sizing: border-box; }
@@ -48,11 +48,11 @@ html, body {
 
 body {
   background-image:
-    linear-gradient(180deg, rgba(199,164,104,0.05), transparent 220px);
+    linear-gradient(180deg, rgba(0,108,104,0.05), transparent 220px);
 }
 
 .page {
-  max-width: 640px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 48px 24px 80px;
 }
@@ -208,7 +208,7 @@ body {
 .field select:focus {
   outline: none;
   border-color: var(--brass);
-  box-shadow: 0 0 0 3px rgba(199, 164, 104, 0.18);
+  box-shadow: 0 0 0 3px rgba(0, 108, 104, 0.18);
 }
 
 .field input::-webkit-outer-spin-button,
@@ -247,7 +247,7 @@ body {
 button#submitBtn {
   position: relative;
   background: var(--brass);
-  color: #16130c;
+  color: #ffffff;
   border: none;
   border-radius: var(--radius);
   font-family: var(--sans);
@@ -259,7 +259,7 @@ button#submitBtn {
   transition: background 0.15s ease, transform 0.1s ease;
 }
 
-button#submitBtn:hover { background: #d4b47a; }
+button#submitBtn:hover { background: #004d4c; }
 button#submitBtn:active { transform: translateY(1px); }
 
 button#submitBtn:focus-visible {
@@ -278,7 +278,7 @@ button#submitBtn:disabled {
   height: 13px;
   margin-left: 10px;
   border: 2px solid rgba(22,19,12,0.35);
-  border-top-color: #16130c;
+  border-top-color: #ffffff;
   border-radius: 50%;
   vertical-align: -2px;
 }
@@ -517,4 +517,23 @@ button#submitBtn.loading .btn-label { opacity: 0.85; }
     justify-content: center;
     text-align: left;
   }
+}
+
+.usage { margin: 0 0 24px; padding: 18px 22px; background: #dcefeb; border-radius: var(--radius); }
+.usage summary { cursor: pointer; font-weight: 600; }
+.usage ol { margin-bottom: 0; padding-left: 22px; line-height: 1.55; }
+.usage li + li { margin-top: 6px; }
+.ledger { display: grid; gap: 18px; background: transparent; border: 0; }
+.ledger__section, .ledger__section:last-of-type {
+  min-width: 0; padding: 12px 22px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px;
+}
+.ledger__section legend { padding: 4px 10px; background: var(--surface); border-radius: 6px; font: 600 18px var(--sans); }
+.submit-row { padding: 8px 0; align-items: flex-start; }
+@media (min-width: 840px) {
+  .ledger { grid-template-columns: 1fr 1fr; align-items: start; }
+  .ledger__section:nth-of-type(2) { grid-column: 2; grid-row: 1 / 3; }
+  .ledger__section:nth-of-type(3) { grid-column: 1; }
+  .submit-row { grid-column: 1 / -1; }
+  .masthead h1 { font-size: 38px; }
 }

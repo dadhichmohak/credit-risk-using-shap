@@ -115,8 +115,8 @@
     requestAnimationFrame(() => stampBadge.classList.add("stamp--in"));
 
     // Ledger facts
-    factProb.textContent = `${probabilityPct.toFixed(1)}%`;
-    factThreshold.textContent = `${thresholdPct.toFixed(1)}%`;
+    factProb.textContent = `${probabilityPct.toFixed(2)}%`;
+    factThreshold.textContent = `${thresholdPct.toFixed(2)}%`;
     factResult.textContent = data.Result;
   }
 

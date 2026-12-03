@@ -24,6 +24,13 @@ Open the [loan application form](http://127.0.0.1:8000/) or the [interactive API
 
 The image includes Python 3.11.9, the packages in `requirements.txt`, the frontend in `static/`, and both saved artifacts, `credit_risk_model.pkl` and `best_threshold.pkl`.
 
+## Use the dashboard
+
+1. Open the homepage. Try the prefilled application first, or enter the applicant’s age, income, housing and employment details.
+2. Enter the loan terms and credit history. The loan-to-income ratio updates when you change the amount or income. For example, a loan of 15,000 on an annual income of 60,000 gives a ratio of 0.25.
+3. Select **Assess risk**. Read the default probability beside the decision threshold. The label changes to **High Risk** when the probability reaches that threshold.
+4. Change a field and submit again to explore how the estimate changes.
+
 ## Try a prediction
 
 In the interactive docs, expand **POST /predict**, choose **Try it out**, paste the example below, and select **Execute**. Enter the interest rate as a percentage and the loan-to-income ratio as a fraction.

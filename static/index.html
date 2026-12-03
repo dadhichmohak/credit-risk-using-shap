@@ -22,7 +22,7 @@
       </svg>
       <div>
         <h1>Credit Ledger</h1>
-        <p class="masthead__tag">An underwriting desk for consumer loan applications</p>
+        <p class="masthead__tag">Consumer loan risk assessment</p>
       </div>
     </div>
     <div class="masthead__status" id="apiStatus">
@@ -31,10 +31,18 @@
     </div>
   </header>
 
+  <details class="usage" open>
+    <summary>How to use this dashboard</summary>
+    <ol>
+      <li><strong>Enter an application.</strong> Use the sample values or fill in the applicant, loan and credit history fields.</li>
+      <li><strong>Check the ratio.</strong> Loan amount divided by annual income is filled in automatically. A ratio of 0.25 means 25%.</li>
+      <li><strong>Select Assess risk.</strong> Compare the estimated default probability with the decision threshold. A score at or above it receives a High Risk label.</li>
+    </ol>
+  </details>
   <form class="ledger" id="riskForm">
 
     <fieldset class="ledger__section">
-      <legend>01 — Applicant</legend>
+      <legend>Applicant</legend>
 
       <div class="row">
         <label for="person_age">Age</label>
@@ -48,7 +56,7 @@
         <label for="person_income">Annual income</label>
         <div class="field">
           <span class="unit unit--prefix">₹</span>
-          <input type="number" id="person_income" name="person_income" min="0" step="1000" value="600000" required />
+          <input type="number" id="person_income" name="person_income" min="0" step="0.01" value="600000" required />
         </div>
       </div>
 
@@ -74,7 +82,7 @@
     </fieldset>
 
     <fieldset class="ledger__section">
-      <legend>02 — Loan request</legend>
+      <legend>Loan request</legend>
 
       <div class="row">
         <label for="loan_intent">Purpose</label>
@@ -109,7 +117,7 @@
         <label for="loan_amnt">Loan amount</label>
         <div class="field">
           <span class="unit unit--prefix">₹</span>
-          <input type="number" id="loan_amnt" name="loan_amnt" min="0" step="500" value="100000" required />
+          <input type="number" id="loan_amnt" name="loan_amnt" min="0" step="0.01" value="100000" required />
         </div>
       </div>
 
@@ -122,7 +130,7 @@
       </div>
 
       <div class="row">
-        <label for="loan_percent_income">Loan as % of income</label>
+        <label for="loan_percent_income">Loan-to-income ratio</label>
         <div class="field">
           <input type="number" id="loan_percent_income" name="loan_percent_income" min="0" max="1" step="0.01" value="0.17" required />
           <span class="unit">ratio</span>
@@ -132,7 +140,7 @@
     </fieldset>
 
     <fieldset class="ledger__section">
-      <legend>03 — Credit bureau file</legend>
+      <legend>Credit history</legend>
 
       <div class="row">
         <label for="cb_person_default_on_file">Prior default on file</label>
@@ -205,7 +213,7 @@
   </section>
 
   <footer class="foot">
-    <p>Figures are model estimates, not a lending decision. Recorded for reference only.</p>
+    <p>Results are estimates from the saved credit risk model.</p>
   </footer>
 
 </div>
