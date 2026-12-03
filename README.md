@@ -1,6 +1,12 @@
 # Credit Ledger
 
-Credit Ledger is a FastAPI app for exploring loan default risk. Enter a sample loan application in the browser to see the model’s estimated probability of default. The app labels a prediction **High Risk** when the probability meets or exceeds the threshold stored with the model.
+## Project aim
+
+Explore how a saved credit-risk model scores a sample consumer loan. Change the loan amount, interest rate or credit history and compare the estimated probability of default across applications. [Open the live dashboard](https://credit-risk-using-shap-0w9w.onrender.com/).
+
+## How it works
+
+The browser sends 11 applicant, loan and credit-history fields to FastAPI. The API validates the request, runs the saved model and compares its probability estimate with the saved decision threshold. The dashboard shows all three outputs together: probability, threshold and risk label.
 
 ```mermaid
 flowchart LR
@@ -9,6 +15,27 @@ flowchart LR
     C --> D[Default probability]
     D --> E[Compare with saved threshold]
     E --> F[Risk label]
+```
+
+## Directory structure
+
+```text
+.
+├── main.py                 FastAPI app and prediction endpoint
+├── credit_risk_model.pkl   Trained prediction model
+├── best_threshold.pkl      Cutoff for the High Risk label
+├── static/
+│   ├── index.html          Application form and results
+│   ├── script.js           Sample generation, API calls and results display
+│   ├── style.css           Dashboard layout and colors
+│   └── favicon.svg         Browser tab icon
+├── requirements.txt        Python dependencies
+├── Dockerfile              Python 3.11.9 container build and startup
+├── render.yaml             Render deployment settings
+├── runtime.txt             Python version declaration
+├── .dockerignore           Docker build context exclusions
+├── .gitignore              Git exclusions
+└── README.md               Project and usage guide
 ```
 
 ## Run locally with Docker
@@ -29,7 +56,7 @@ The image includes Python 3.11.9, the packages in `requirements.txt`, the fronte
 1. Open the homepage. Try the prefilled application first, or enter the applicant’s age, income, housing and employment details.
 2. Enter the loan terms and credit history. The loan-to-income ratio updates when you change the amount or income. For example, a loan of 15,000 on an annual income of 60,000 gives a ratio of 0.25.
 3. Select **Assess risk**. Read the default probability beside the decision threshold. The label changes to **High Risk** when the probability reaches that threshold.
-4. Change a field and submit again to explore how the estimate changes.
+4. Change one field and submit again to compare scores, or select **Randomize & assess** to generate and score a fresh sample.
 
 ## Try a prediction
 
