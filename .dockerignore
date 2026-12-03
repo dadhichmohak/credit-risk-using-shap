@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!requirements.txt
+!main.py
+!credit_risk_model.pkl
+!best_threshold.pkl
+!static/
+!static/**
