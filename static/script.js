@@ -52,6 +52,7 @@
 
   // ---------- Helpers ----------
   function setLoading(isLoading) {
+    randomBtn.disabled = isLoading;
     submitBtn.disabled = isLoading;
     submitBtn.classList.toggle("loading", isLoading);
     submitBtn.querySelector(".btn-label").textContent = isLoading
@@ -120,7 +121,27 @@
     factResult.textContent = data.Result;
   }
 
-  // ---------- Submit ----------
+  const randomBtn = document.getElementById("randomBtn");
+
+  function randomInt(min, max) {
+    return min + Math.floor(Math.random() * (max - min + 1));
+  }
+
+  randomBtn.addEventListener("click", () => {
+    const fields = form.elements;
+    const age = randomInt(20, 70);
+    fields.person_age.value = age;
+    incomeInput.value = randomInt(25, 150) * 1000;
+    amountInput.value = randomInt(2, Math.min(35, incomeInput.value / 1000)) * 1000;
+    fields.person_emp_length.value = randomInt(0, Math.min(35, age - 18));
+    fields.cb_person_cred_hist_length.value = randomInt(1, age - 18);
+    fields.loan_int_rate.value = (randomInt(500, 2900) / 100).toFixed(2);
+    for (const select of form.querySelectorAll("select")) {
+      select.selectedIndex = randomInt(0, select.options.length - 1);
+    }
+    recalcPercent();
+    form.requestSubmit();
+  });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     clearError();

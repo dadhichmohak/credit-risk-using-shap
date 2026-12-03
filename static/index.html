@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -34,7 +35,7 @@
   <details class="usage" open>
     <summary>How to use this dashboard</summary>
     <ol>
-      <li><strong>Enter an application.</strong> Use the sample values or fill in the applicant, loan and credit history fields.</li>
+      <li><strong>Enter an application.</strong> Fill in the fields or select Randomize &amp; assess to try a generated application.</li>
       <li><strong>Check the ratio.</strong> Loan amount divided by annual income is filled in automatically. A ratio of 0.25 means 25%.</li>
       <li><strong>Select Assess risk.</strong> Compare the estimated default probability with the decision threshold. A score at or above it receives a High Risk label.</li>
     </ol>
@@ -166,6 +167,7 @@
         <span class="btn-label">Assess risk</span>
         <span class="btn-spinner" aria-hidden="true"></span>
       </button>
+      <button type="button" id="randomBtn">Randomize &amp; assess</button>
       <p class="error-note" id="errorNote" role="alert" hidden></p>
     </div>
 
